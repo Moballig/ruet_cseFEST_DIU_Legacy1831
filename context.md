@@ -2,7 +2,7 @@
 
 Read this first, then the plan. Everything here links out; nothing is duplicated.
 
-- **Source of truth:** [Docs/NIGHT_WATCH_IMPLEMENTATION_PLAN.md](Docs/NIGHT_WATCH_IMPLEMENTATION_PLAN.md)
+- **Source of truth:** [Docs/NIGHT_WATCH_IMPLEMENTATION_PLAN.md](Docs/NIGHT_WATCH_IMPLEMENTATION_PLAN.md) — before coding also read its §15 (ranked failure modes) and §16 (graded edge-case checklist = acceptance criteria).
 - **Problem statement / rule language:** `problem_set/*.pdf`
 - **Fixture:** [problem_set/Night_Watch_Night_0.json](problem_set/Night_Watch_Night_0.json) (night P-03: 7 deliveries, `ooo` wave `[4,3]`)
 - **Agent entry points:** [claude.md](claude.md) · [agent.md](agent.md)

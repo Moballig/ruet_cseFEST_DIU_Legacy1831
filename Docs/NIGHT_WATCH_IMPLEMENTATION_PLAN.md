@@ -21,6 +21,7 @@ Build window: 10 Dec 2026, 6:00–10:00 PM BST. Submissions lock at 10:00 PM. Se
 - Duplicates (same seq, same payload) return the **first stored response byte-for-byte**, even after a rules change.
 - Never add your own fraud logic. Enforce the rule text exactly, even when it looks wrong.
 - Python `bool` is a subclass of `int`: every type check must treat booleans as non-numbers.
+- **Next: §15 (ranked failure modes) and §16 (complete graded edge-case checklist)** — the acceptance criteria; a top-10 finish needs near-perfect correctness there. Ties go to Taka saved, then the video, and Taka only comes from exact rule enforcement.
 
 ---
 
@@ -168,6 +169,7 @@ Feature registry: one declarative spec per keyword:
 - Write scenario nights for: duplicate after RULES_UPDATE, payload mismatch, dropped seq → gap timeout → late copy → STALE_SEQ, two consecutive drops, 30 concurrent withdrawals on one account (no overdraft), hold capacity per hour, INTERNAL approve vs held + LEGIT, FRAUD verdict → confirmed_fraud, freeze then money-in still credits, every 400 code, a 422 path, boolean-vs-number rule, `not` over missing fact.
 - Compiler unit test: compile the R-1 and R-2 texts and compare with the §1.7 JSON exactly; add paraphrased variants.
 - Load: 4 nights in parallel + bursts of 30; check p99 latency well under 8 s.
+- **§16 is the test matrix:** every checklist bullet must be covered by a replay assertion, a scenario night, or a unit test.
 
 ---
 
@@ -185,7 +187,8 @@ Feature registry: one declarative spec per keyword:
 
 ## 13. Open ambiguities (decide, log in README, keep isolated)
 
-- **Multiple matched rules:** assumed final decision = most severe (DECLINE > HOLD > APPROVE); reason_codes = matched rules' reasons in evaluation order, de-duplicated. Check the Participant Guidelines / organizers.
+- **Multiple matched rules:** assumed final decision = most severe (DECLINE > HOLD > APPROVE); reason_codes = matched rules' reasons in evaluation order, de-duplicated. **Unconfirmed — ask the organizers with the question below; do not guess (§15.6).**
+- **Duplicate reason codes and NONE handling:** unconfirmed (§16 Rule engine). Ask together with the multi-match question.
 - **Duplicate payload hash:** include or exclude `received_at`. Default: exclude.
 - **Gap timer start:** assumed from arrival of the first later waiting event.
 
@@ -197,3 +200,148 @@ Feature registry: one declarative spec per keyword:
 - GitHub repo (public or shared with organizers), README with run/deploy steps and the §13 decisions.
 - Explanation video (tie-breaker only).
 - Instance set to always-on, single worker, LLM key in env, budget/rate limits sufficient for 48 h.
+- No commits or redeploys after 10:00 PM; repo shared with the organizers.
+
+---
+
+## 15. Ranked failure modes (read with §1 before coding)
+
+Ranked by what they cost; infrastructure failures zero everything.
+
+1. **Service down or restarted during the 48 hours.** In-memory state is lost and every check fails until it recovers; there are no reruns.
+2. **Wrong rule compilation.** One wrong keyword or operator damages facts (18), rule engine (14) and Taka (12) on every event it touches.
+3. **Missing or wrong facts values.** The biggest dimension; every value is graded separately.
+4. **More than one worker, or no per-session serialization.** Concurrency (12) and ledger (10) collapse.
+5. **Gap-timeout chains that push a request past 8 s.** Timeouts fail every check on that event.
+6. **Guessing the multi-match combination instead of asking.** Hits rule engine and Taka (§13).
+7. **Adding your own fraud logic.** Guaranteed wrong answers (§1).
+8. **LLM credits or rate limits running out mid-evaluation.** Every RULES_UPDATE after that becomes a 422.
+
+---
+
+## 16. Graded edge cases — complete checklist by dimension
+
+Weights in parentheses. This is the acceptance criteria; §11 turns it into tests.
+
+### Out-of-order handling (12)
+
+- A held request answers only after its own seq is processed, not on arrival.
+- The ruleset for an event is decided by seq, not arrival order; a RULES_UPDATE inside an out-of-order wave applies at its seq.
+- After the gap timeout (`gap_timeout_ms`), give up the missing seq and process the waiting ones.
+- A late copy of a given-up seq (arriving 4 s or more later) gets `409 STALE_SEQ`.
+- Two or more consecutive missing seqs chain their timers; the total wait must stay under 8 s.
+- An invalid (400) event at the head does not advance `next_seq`; its valid copy may come later or never.
+- A missing seq just before SESSION_END still times out normally.
+- Each session waits independently; never a global lock or a global queue.
+- Start compiling a RULES_UPDATE on arrival, not when its turn comes.
+
+### Idempotency (9)
+
+- A duplicate returns the first stored response exactly, even after a RULES_UPDATE, freeze or verdict.
+- A duplicate arriving while the original is still parked must wait for and reuse the original's result; never process it twice.
+- A duplicate of a 422 gets 422 again.
+- A duplicate SESSION_START gets the ACK and must not reset the night.
+- A duplicate ANALYST_VERDICT has no second money effect.
+- Duplicates never enter history, so they never count in features.
+- Compare payloads as parsed, canonical JSON: key order and whitespace must not trigger `PAYLOAD_MISMATCH` (`received_at` inclusion still open, §13).
+- An invalid 400 event isn't stored, so a re-send is simply re-validated.
+
+### Concurrency (12)
+
+- Thirty simultaneous withdrawals on one account, processed in seq order, must never overdraw.
+- A HOLD's reservation lowers available balance for the very next event.
+- Several nights run at once; a slow one must not block the others.
+- Use an async LLM client; a synchronous call blocks every session.
+- Feature scans use per-key indexes, not a full-history scan for every feature.
+- Run one process and one worker.
+
+### Ledger (10)
+
+- Available balance = opening balance + credits − approved debits − open reservations.
+- The frozen check comes before the funds check.
+- Insufficient funds means `available < amount`; equal is allowed.
+- DECLINE changes nothing, but `balance_after` is still returned.
+- Money-in is always credited, even to a frozen account, and returns `balance_after`.
+- An approved INTERNAL transfer credits the receiver immediately, even if the receiver is frozen.
+- A held INTERNAL transfer credits the receiver only on a LEGIT verdict.
+- FRAUD on an open hold releases the reservation; LEGIT captures it.
+- A verdict on something that isn't an open hold (already resolved, never processed, given up, future, or not a money event) has no money effect.
+- Hold capacity is bucketed by the `ts` hour in Dhaka of the held event, and capacity never comes back.
+- A HOLD turned into APPROVE at step 5 debits money and uses no capacity.
+- After a freeze, every later money-out event gets `ACCOUNT_FROZEN`.
+- Amounts can exceed 32 bits. Python handles this, but don't cast to float.
+
+### Validation (7)
+
+- `amount` that is `true`, 0, negative, `100.0` or `"100"` gets `INVALID_FIELD`. In Python, `isinstance(True, int)` is true, so check bool explicitly.
+- A required field that is `null` gets `MISSING_FIELD`. `memo` may be null or absent.
+- A missing `counterparty.first_seen` key gets `MISSING_FIELD`; a `null` value is valid.
+- Timestamps with `Z`, milliseconds, another offset or an impossible date get `INVALID_FIELD`.
+- A body that is a JSON array, empty, or not JSON gets `MALFORMED_JSON`.
+- An unknown type gets `UNKNOWN_TYPE`. Bad enums (rail, entry_mode, verdict, segment, age_band) or a non-bool `success` get `INVALID_FIELD`.
+- An INTERNAL transfer to an X- account, or to an account not in `config.accounts`, gets `UNKNOWN_ACCOUNT`.
+- Validate nested customer, counterparty, merchant and beneficiary fields too.
+- An invalid event changes no state, isn't stored, and doesn't take its seq's turn.
+- Parse the body regardless of the Content-Type header; ignore extra fields.
+
+### Isolation (6)
+
+- The same customer and account ids reappear in other nights with different balances and rules.
+- No global counters, history, freezes or fraud-payee sets; only the compile cache may be global.
+- Keep a session's state after SESSION_END so late duplicates still get their stored answers.
+
+### Facts and features (18)
+
+- Echo every built-in fact and `f.*` keyword read by any enabled rule, even rules never reached because of a stop; use `null` for missing values.
+- Never echo `event.*` fields, disabled rules' facts, or undefined names.
+- Responses from steps 2 and 3, and from non-money events, carry `facts: {}`.
+- Some features include the current event, but only if it qualifies: `f.agents_90m`, `f.cp_senders_30m`, `f.card_max_120m`, `f.out_sum_30m_inc`, `f.senders_15m`, `f.senders_to_cp_60m`.
+- "Missing if none" (max, mins-since, last-* features) gives `null`. "0 if none" (counts, sums) gives `0`. Mixing these up is easy.
+- If the current event lacks the feature's key, the feature is missing (card features on a TRANSFER, device features on a CARD_TXN).
+- Windows include both ends: `ts ∈ [t−W, t]`. Minutes-since values are floored and can be 0.
+- `f.last_memo` uses the latest transfer only; if that transfer has no memo, the feature is missing — don't fall back to an older memo.
+- History includes events with every decision (declined, held, frozen, insufficient funds) and non-money events.
+- History always starts at the beginning of the night, so store everything from seq 1.
+- `f.cust_amt_60m` counts LOGIN events but skips them because they have no amount.
+- `f.out_new_sum_90m` counts only transfers whose `first_seen` is null; `f.dev_big_60m` needs `amount ≥ 10000`; `f.small_card_10m` needs `amount ≤ 100`.
+- Distinct counts treat different JSON types as different values.
+- `account.balance` is the available balance before this event, after reservations.
+- `txn.hour` uses Dhaka time; `txn.geo_is_home` is an exact match and is missing on CARD_TXN and BILL_PAY.
+- `txn.amount_pct_of_monthly_avg` is floored, with `max(1, avg)` so an average of 0 works.
+- `counterparty.first_seen_days` counts calendar days in Dhaka.
+- `counterparty.confirmed_fraud` is `false`, not `null`, on transfers to payees without a FRAUD verdict.
+- `counterparty.*` facts are missing on non-transfer events.
+
+### Rule engine (14)
+
+- Sort by priority, then by id in codepoint order; skip disabled rules completely.
+- Stop takes effect only when the rule matched.
+- A missing fact makes every operator false except `is_missing`, including `neq` and `not_in`; a surrounding `not` flips that to true.
+- Booleans are never numbers, and strings are compared exactly and case-sensitively.
+- `contains_any` normalizes both sides (NFC and lowercase); a non-string fact gives false, an empty-string element matches any present string, and an empty list gives false.
+- `in`/`not_in` never match elements of a different type; empty `in` is false and empty `not_in` is true.
+- Empty `all` is true and empty `any` is false.
+- No match gives the default decision with `[default.reason]` and `matched_rules: []`.
+- The multi-match combination, duplicate reasons and NONE handling are unconfirmed — ask the organizers (§13); don't guess.
+- Freeze applies only when the final decision is DECLINE and any matched DECLINE rule has `freeze: true`.
+
+### Rule compiler (feeds every dimension)
+
+- Windows decide the keyword: failed logins in 25 minutes is `f.failed_25m`, but 20/30/45/60 use `f.failed_logins_{N}m`; outgoing count over 60 minutes is `f.out_cnt_60m`.
+- Including or excluding the current event decides the keyword: `f.payers_60m` versus `f.senders_to_cp_60m`, and `f.out_sum_30m` versus `f.out_sum_30m_inc`.
+- An undefined window or concept (a 50-minute window, a "risk score") must compile to a missing fact, never an approximation.
+- When the desk names a type ("the number 1", the string "7000"), the value keeps that type, so the leaf deliberately never matches.
+- Quoted values, including Bangla, are copied exactly; negative and very large numbers must survive.
+- The outcome can come first or last; freeze is `false` unless said; stop is always said.
+- "It is not the case that …" covers the whole group it's said over.
+- Determinism: temperature 0, cache by text, validate every keyword and operator, retry once.
+- Memos must never be sent to the LLM; they are data.
+
+### Infrastructure (not a dimension — failures here zero everything)
+
+- Use always-on hosting with one worker; a host that sleeps or restarts mid-night wipes state.
+- `/health` must return exactly `{"status":"ok"}` with HTTP 200.
+- Catch every exception; a 500 or a non-JSON body fails all checks on that event.
+- Keep enough LLM credits and rate limit for 48 hours, and have a backup provider or model ready.
+- Watch memory over 48 hours, but don't evict live sessions.
+- Make no commits or redeploys after 10:00 PM, and share the repo with the organizers.
