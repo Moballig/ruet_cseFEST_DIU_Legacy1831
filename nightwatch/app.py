@@ -10,15 +10,18 @@ from __future__ import annotations
 from typing import Any
 
 import orjson
+from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from nightwatch.respond import ack, error
+from nightwatch.respond import error
 from nightwatch.session import Sequencer
-from nightwatch.validate import MALFORMED_JSON, ApiError
+from nightwatch.validate import MALFORMED_JSON, ApiError, validate_event
+
+load_dotenv()
 
 app = FastAPI(title="Night Watch")
-sequencer = Sequencer()  # wired into /decide in build step §12.2
+sequencer = Sequencer()
 
 
 @app.get("/health")
@@ -29,13 +32,14 @@ def health() -> dict[str, str]:
 
 @app.post("/decide")
 async def decide(request: Request) -> JSONResponse:
-    """Step §12.1 skeleton: parse the body, then ACK every event (plan §4.1-§4.2
-    validation and the sequencer land in §12.2). ApiError -> {"error": code}."""
+    """Parse, validate, sequence, evaluate, and return deterministic response."""
     try:
-        parse_body(await request.body())
+        event = parse_body(await request.body())
+        validate_event(event)
+        status, body = await sequencer.submit(event)
     except ApiError as exc:
         return JSONResponse(error(exc.code), status_code=exc.status)
-    return JSONResponse(ack())
+    return JSONResponse(body, status_code=status)
 
 
 def parse_body(raw: bytes) -> dict[str, Any]:

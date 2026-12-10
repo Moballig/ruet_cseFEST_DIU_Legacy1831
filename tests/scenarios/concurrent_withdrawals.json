@@ -1,6 +1,1104 @@
 {
   "night": "CONC-01",
   "path": "scenario",
-  "waves": [],
-  "deliveries": []
+  "waves": [
+    {
+      "kind": "burst",
+      "order": [
+        31,
+        30,
+        29,
+        28,
+        27,
+        26,
+        25,
+        24,
+        23,
+        22,
+        21,
+        20,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2
+      ],
+      "stagger_ms": 0
+    }
+  ],
+  "deliveries": [
+    {
+      "wave": "seq",
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 1,
+        "ts": "2026-12-10T22:00:00+06:00",
+        "received_at": "2026-12-10T22:00:00+06:00",
+        "type": "SESSION_START",
+        "config": {
+          "night_start": "2026-12-10T22:00:00+06:00",
+          "night_end": "2026-12-11T04:00:00+06:00",
+          "hold_capacity_per_hour": 5,
+          "gap_timeout_ms": 500,
+          "accounts": [
+            {
+              "account_id": "A-1",
+              "customer_id": "C-1",
+              "balance": 10000
+            }
+          ],
+          "rules": {
+            "version": "R-1",
+            "default": {
+              "decision": "APPROVE",
+              "reason": "NONE"
+            },
+            "rules": []
+          }
+        }
+      },
+      "status": 200,
+      "body": {
+        "decision": "ACK",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": []
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 2,
+        "ts": "2026-12-10T22:02:00+06:00",
+        "received_at": "2026-12-10T22:02:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 9000,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 3,
+        "ts": "2026-12-10T22:03:00+06:00",
+        "received_at": "2026-12-10T22:03:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 8000,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 4,
+        "ts": "2026-12-10T22:04:00+06:00",
+        "received_at": "2026-12-10T22:04:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 7000,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 5,
+        "ts": "2026-12-10T22:05:00+06:00",
+        "received_at": "2026-12-10T22:05:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 6000,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 6,
+        "ts": "2026-12-10T22:06:00+06:00",
+        "received_at": "2026-12-10T22:06:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 5000,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 7,
+        "ts": "2026-12-10T22:07:00+06:00",
+        "received_at": "2026-12-10T22:07:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 4000,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 8,
+        "ts": "2026-12-10T22:08:00+06:00",
+        "received_at": "2026-12-10T22:08:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 3000,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 9,
+        "ts": "2026-12-10T22:09:00+06:00",
+        "received_at": "2026-12-10T22:09:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 2000,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 10,
+        "ts": "2026-12-10T22:10:00+06:00",
+        "received_at": "2026-12-10T22:10:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 1000,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 11,
+        "ts": "2026-12-10T22:11:00+06:00",
+        "received_at": "2026-12-10T22:11:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "reason_codes": [
+          "NONE"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 12,
+        "ts": "2026-12-10T22:12:00+06:00",
+        "received_at": "2026-12-10T22:12:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 13,
+        "ts": "2026-12-10T22:13:00+06:00",
+        "received_at": "2026-12-10T22:13:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 14,
+        "ts": "2026-12-10T22:14:00+06:00",
+        "received_at": "2026-12-10T22:14:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 15,
+        "ts": "2026-12-10T22:15:00+06:00",
+        "received_at": "2026-12-10T22:15:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 16,
+        "ts": "2026-12-10T22:16:00+06:00",
+        "received_at": "2026-12-10T22:16:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 17,
+        "ts": "2026-12-10T22:17:00+06:00",
+        "received_at": "2026-12-10T22:17:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 18,
+        "ts": "2026-12-10T22:18:00+06:00",
+        "received_at": "2026-12-10T22:18:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 19,
+        "ts": "2026-12-10T22:19:00+06:00",
+        "received_at": "2026-12-10T22:19:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 20,
+        "ts": "2026-12-10T22:20:00+06:00",
+        "received_at": "2026-12-10T22:20:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 21,
+        "ts": "2026-12-10T22:21:00+06:00",
+        "received_at": "2026-12-10T22:21:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 22,
+        "ts": "2026-12-10T22:22:00+06:00",
+        "received_at": "2026-12-10T22:22:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 23,
+        "ts": "2026-12-10T22:23:00+06:00",
+        "received_at": "2026-12-10T22:23:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 24,
+        "ts": "2026-12-10T22:24:00+06:00",
+        "received_at": "2026-12-10T22:24:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 25,
+        "ts": "2026-12-10T22:25:00+06:00",
+        "received_at": "2026-12-10T22:25:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 26,
+        "ts": "2026-12-10T22:26:00+06:00",
+        "received_at": "2026-12-10T22:26:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 27,
+        "ts": "2026-12-10T22:27:00+06:00",
+        "received_at": "2026-12-10T22:27:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 28,
+        "ts": "2026-12-10T22:28:00+06:00",
+        "received_at": "2026-12-10T22:28:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 29,
+        "ts": "2026-12-10T22:29:00+06:00",
+        "received_at": "2026-12-10T22:29:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 30,
+        "ts": "2026-12-10T22:30:00+06:00",
+        "received_at": "2026-12-10T22:30:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    },
+    {
+      "wave": "burst",
+      "block": 0,
+      "event": {
+        "session_id": "S-CONC-01",
+        "seq": 31,
+        "ts": "2026-12-10T22:31:00+06:00",
+        "received_at": "2026-12-10T22:31:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1",
+          "segment": "GENERAL",
+          "age_band": "26-35",
+          "account_age_days": 100,
+          "last_active_days": 1,
+          "avg_monthly_out": 5000,
+          "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {
+        "decision": "DECLINE",
+        "reason_codes": [
+          "INSUFFICIENT_FUNDS"
+        ],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 0,
+        "facts": {}
+      }
+    }
+  ]
 }

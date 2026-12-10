@@ -2,5 +2,66 @@
   "night": "MISMATCH-01",
   "path": "scenario",
   "waves": [],
-  "deliveries": []
+  "deliveries": [
+    {
+      "wave": "seq",
+      "event": {
+        "session_id": "S-MIS-01",
+        "seq": 1,
+        "ts": "2026-12-10T22:00:00+06:00",
+        "received_at": "2026-12-10T22:00:00+06:00",
+        "type": "SESSION_START",
+        "config": {
+          "night_start": "2026-12-10T22:00:00+06:00",
+          "night_end": "2026-12-11T04:00:00+06:00",
+          "hold_capacity_per_hour": 5,
+          "gap_timeout_ms": 200,
+          "accounts": [{"account_id": "A-1", "customer_id": "C-1", "balance": 50000}],
+          "rules": {"version": "R-1", "default": {"decision": "APPROVE", "reason": "NONE"}, "rules": []}
+        }
+      },
+      "status": 200,
+      "body": {"decision": "ACK", "reason_codes": ["NONE"], "matched_rules": [], "actions": []}
+    },
+    {
+      "wave": "seq",
+      "event": {
+        "session_id": "S-MIS-01",
+        "seq": 2,
+        "ts": "2026-12-10T22:05:00+06:00",
+        "received_at": "2026-12-10T22:05:00+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1", "segment": "GENERAL", "age_band": "26-35",
+          "account_age_days": 100, "last_active_days": 1,
+          "avg_monthly_out": 5000, "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "biller_category": "GAS"
+      },
+      "status": 200,
+      "body": {"decision": "APPROVE", "reason_codes": ["NONE"], "matched_rules": [], "actions": [], "balance_after": 49000, "facts": {}}
+    },
+    {
+      "wave": "seq",
+      "event": {
+        "session_id": "S-MIS-01",
+        "seq": 2,
+        "ts": "2026-12-10T22:05:00+06:00",
+        "received_at": "2026-12-10T22:05:05+06:00",
+        "type": "BILL_PAY",
+        "customer": {
+          "id": "C-1", "segment": "GENERAL", "age_band": "26-35",
+          "account_age_days": 100, "last_active_days": 1,
+          "avg_monthly_out": 5000, "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 2000,
+        "biller_category": "GAS"
+      },
+      "status": 409,
+      "body": {"error": "PAYLOAD_MISMATCH"}
+    }
+  ]
 }

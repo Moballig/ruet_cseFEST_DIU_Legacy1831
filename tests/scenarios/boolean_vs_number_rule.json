@@ -2,5 +2,67 @@
   "night": "BOOL-01",
   "path": "scenario",
   "waves": [],
-  "deliveries": []
+  "deliveries": [
+    {
+      "wave": "seq",
+      "event": {
+        "session_id": "S-BOOL-01",
+        "seq": 1,
+        "ts": "2026-12-10T22:00:00+06:00",
+        "received_at": "2026-12-10T22:00:00+06:00",
+        "type": "SESSION_START",
+        "config": {
+          "night_start": "2026-12-10T22:00:00+06:00",
+          "night_end": "2026-12-11T04:00:00+06:00",
+          "hold_capacity_per_hour": 5,
+          "gap_timeout_ms": 200,
+          "accounts": [{"account_id": "A-1", "customer_id": "C-1", "balance": 50000}],
+          "rules": {
+            "version": "R-1",
+            "default": {"decision": "APPROVE", "reason": "NONE"},
+            "rules": [
+              {
+                "id": "R-BOOL",
+                "priority": 10,
+                "enabled": true,
+                "text": "If whether the payee is new equals the number 1, decline it as mule activity, and don't check any further rules."
+              }
+            ]
+          }
+        }
+      },
+      "status": 200,
+      "body": {"decision": "ACK", "reason_codes": ["NONE"], "matched_rules": [], "actions": []}
+    },
+    {
+      "wave": "seq",
+      "event": {
+        "session_id": "S-BOOL-01",
+        "seq": 2,
+        "ts": "2026-12-10T22:05:00+06:00",
+        "received_at": "2026-12-10T22:05:00+06:00",
+        "type": "TRANSFER",
+        "customer": {
+          "id": "C-1", "segment": "GENERAL", "age_band": "26-35",
+          "account_age_days": 100, "last_active_days": 1,
+          "avg_monthly_out": 5000, "home_geo": "Dhaka"
+        },
+        "account_id": "A-1",
+        "amount": 1000,
+        "rail": "NPSB",
+        "device_id": "D-1",
+        "geo": "Dhaka",
+        "counterparty": {"account_id": "X-1", "bank": "Bank", "name": "Payee", "first_seen": null}
+      },
+      "status": 200,
+      "body": {
+        "decision": "APPROVE",
+        "reason_codes": ["NONE"],
+        "matched_rules": [],
+        "actions": [],
+        "balance_after": 49000,
+        "facts": {"counterparty.is_new": true}
+      }
+    }
+  ]
 }

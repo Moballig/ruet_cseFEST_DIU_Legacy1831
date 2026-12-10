@@ -1,13 +1,111 @@
-"""Keyword table — single source of truth for every fact name (plan §7).
+"""Keyword table — single source of truth for every fact name (Rule Language §2).
 
-Maps each f.* / account.* / txn.* / counterparty.* keyword to its value type.
-Same meaning with different windows is a different keyword (failed_25m vs
-failed_logins_{N}m, out_cnt_60m vs out_count_{N}m, card_cnt_5m/card_count_10m/
-card_txn_15m/card_30m). Include-current vs not is a different keyword
-(out_sum_30m vs out_sum_30m_inc, payers_60m vs senders_to_cp_60m).
-Anything not in this table compiles to undefined.<name> and evaluates as missing —
-never approximate (plan §7).
+Maps each keyword to (kind, value_type):
+- kind: "event" | "builtin" | "feature"
+- value_type: "str" | "int" | "bool"
+Anything not in this table evaluates as missing.
 """
 from __future__ import annotations
 
-KEYWORDS: dict[str, tuple[str, ...]] = {}
+KEYWORDS: dict[str, tuple[str, str]] = {
+    # Event fields (Rule Language §2)
+    "event.type": ("event", "str"),
+    "event.amount": ("event", "int"),
+    "event.account_id": ("event", "str"),
+    "event.customer.id": ("event", "str"),
+    "event.customer.segment": ("event", "str"),
+    "event.customer.age_band": ("event", "str"),
+    "event.customer.account_age_days": ("event", "int"),
+    "event.customer.last_active_days": ("event", "int"),
+    "event.customer.avg_monthly_out": ("event", "int"),
+    "event.customer.home_geo": ("event", "str"),
+    "event.geo": ("event", "str"),
+    "event.device_id": ("event", "str"),
+    "event.rail": ("event", "str"),
+    "event.memo": ("event", "str"),
+    "event.counterparty.account_id": ("event", "str"),
+    "event.counterparty.bank": ("event", "str"),
+    "event.counterparty.name": ("event", "str"),
+    "event.counterparty.first_seen": ("event", "str"),
+    "event.agent_id": ("event", "str"),
+    "event.card_id": ("event", "str"),
+    "event.merchant.id": ("event", "str"),
+    "event.merchant.category": ("event", "str"),
+    "event.merchant.country": ("event", "str"),
+    "event.entry_mode": ("event", "str"),
+    "event.biller_category": ("event", "str"),
+    "event.source": ("event", "str"),
+    "event.source_country": ("event", "str"),
+    "event.success": ("event", "bool"),
+    "event.old_device_id": ("event", "str"),
+    "event.new_device_id": ("event", "str"),
+    "event.method": ("event", "str"),
+    "event.beneficiary.account_id": ("event", "str"),
+    "event.beneficiary.bank": ("event", "str"),
+    "event.beneficiary.name": ("event", "str"),
+    "event.ref_seq": ("event", "int"),
+    "event.verdict": ("event", "str"),
+    # Built-in facts (Rule Language §2)
+    "account.balance": ("builtin", "int"),
+    "txn.hour": ("builtin", "int"),
+    "txn.geo_is_home": ("builtin", "bool"),
+    "txn.amount_pct_of_monthly_avg": ("builtin", "int"),
+    "counterparty.is_new": ("builtin", "bool"),
+    "counterparty.first_seen_days": ("builtin", "int"),
+    "counterparty.confirmed_fraud": ("builtin", "bool"),
+    "counterparty.mins_since_beneficiary_add": ("builtin", "int"),
+    # Features (Rule Language §2)
+    "f.agents_90m": ("feature", "int"),
+    "f.bills_20m": ("feature", "int"),
+    "f.card_30m": ("feature", "int"),
+    "f.card_cnt_5m": ("feature", "int"),
+    "f.card_count_10m": ("feature", "int"),
+    "f.card_max_120m": ("feature", "int"),
+    "f.card_max_30m": ("feature", "int"),
+    "f.card_txn_15m": ("feature", "int"),
+    "f.cash_count_60m": ("feature", "int"),
+    "f.cash_max_45m": ("feature", "int"),
+    "f.cashouts_10m": ("feature", "int"),
+    "f.cp_senders_30m": ("feature", "int"),
+    "f.cust_amt_60m": ("feature", "int"),
+    "f.dev_big_60m": ("feature", "int"),
+    "f.dev_fail_30m": ("feature", "int"),
+    "f.dev_people_60m": ("feature", "int"),
+    "f.devices_60m": ("feature", "int"),
+    "f.failed_25m": ("feature", "int"),
+    "f.failed_logins_20m": ("feature", "int"),
+    "f.failed_logins_30m": ("feature", "int"),
+    "f.failed_logins_45m": ("feature", "int"),
+    "f.failed_logins_60m": ("feature", "int"),
+    "f.last_memo": ("feature", "str"),
+    "f.last_out_memo": ("feature", "str"),
+    "f.last_reset_method": ("feature", "str"),
+    "f.mins_since_device_change": ("feature", "int"),
+    "f.mins_since_fail": ("feature", "int"),
+    "f.mins_since_login": ("feature", "int"),
+    "f.mins_since_out": ("feature", "int"),
+    "f.mins_since_reset": ("feature", "int"),
+    "f.mins_since_sim_swap": ("feature", "int"),
+    "f.new_device": ("feature", "str"),
+    "f.out_cnt_60m": ("feature", "int"),
+    "f.out_count_10m": ("feature", "int"),
+    "f.out_count_15m": ("feature", "int"),
+    "f.out_count_20m": ("feature", "int"),
+    "f.out_count_25m": ("feature", "int"),
+    "f.out_count_30m": ("feature", "int"),
+    "f.out_new_sum_90m": ("feature", "int"),
+    "f.out_sum_30m_inc": ("feature", "int"),
+    "f.out_sum_15m": ("feature", "int"),
+    "f.out_sum_30m": ("feature", "int"),
+    "f.out_sum_60m": ("feature", "int"),
+    "f.out_sum_90m": ("feature", "int"),
+    "f.payers_60m": ("feature", "int"),
+    "f.senders_15m": ("feature", "int"),
+    "f.senders_to_cp_60m": ("feature", "int"),
+    "f.small_card_10m": ("feature", "int"),
+    "f.tr_max_60m": ("feature", "int"),
+}
+
+GRADED_FACT_NAMES: frozenset[str] = frozenset(
+    name for name, (kind, _) in KEYWORDS.items() if kind in ("builtin", "feature")
+)

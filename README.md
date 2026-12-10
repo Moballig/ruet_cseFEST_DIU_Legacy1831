@@ -31,7 +31,8 @@ LLM key in env, skeleton `/health` + ACK `/decide` first, redeploy often.
 
 ## Open decisions (plan §13 — log final choices here)
 
-- Multiple matched rules: assumed most severe wins (DECLINE > HOLD > APPROVE);
-  reason_codes de-duplicated in evaluation order. **Confirm with organizers.**
+- Multiple matched rules: most severe wins (DECLINE > HOLD > APPROVE);
+  `reason_codes` de-duplicated in evaluation order, dropping `NONE` when any fraud reason is present;
+  freeze applies when final decision is `DECLINE` and any matched `DECLINE` rule has `freeze: true`. **Confirm with organizers.**
 - Duplicate payload hash: `received_at` excluded (default).
 - Gap timer: starts at arrival of the first later waiting event.
