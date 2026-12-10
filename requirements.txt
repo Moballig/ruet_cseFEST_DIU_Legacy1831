@@ -1,0 +1,8 @@
+# Runtime (plan §2)
+fastapi>=0.115
+uvicorn[standard]>=0.32
+orjson>=3.10
+httpx>=0.27
+
+# Tests (plan §11)
+pytest>=8.0
