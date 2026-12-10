@@ -10,7 +10,7 @@ from typing import Any
 
 def ack() -> dict[str, Any]:
     """{"decision":"ACK","reason_codes":["NONE"],"matched_rules":[],"actions":[]}."""
-    ...
+    return {"decision": "ACK", "reason_codes": ["NONE"], "matched_rules": [], "actions": []}
 
 
 def money_response(
@@ -33,4 +33,4 @@ def build_explanation(decision: str, matched_rules: list[str], facts: dict[str, 
 
 def error(code: str) -> dict[str, str]:
     """Body for every 400/409/422: {"error": "<CODE>"} (problem statement §8.4)."""
-    ...
+    return {"error": code}

@@ -23,7 +23,10 @@ COMPILATION_FAILED = "COMPILATION_FAILED"
 class ApiError(Exception):
     """Machine-readable failure: HTTP status + code. Raised by validate, session, compiler."""
 
-    def __init__(self, code: str, status: int) -> None: ...
+    def __init__(self, code: str, status: int) -> None:
+        super().__init__(code)
+        self.code = code
+        self.status = status
 
 
 def validate_event(event: dict[str, Any]) -> None:
